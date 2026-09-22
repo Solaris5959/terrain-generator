@@ -2,7 +2,7 @@
 
 **[Live Demo](https://solaris5959.github.io/TerraNova/)**
 
-(GIF demo of sim goes here)
+![App Demo](public/examples/demo.gif)
 
 A web-based 3D terrain simulator built to explore procedural generation, physical erosion algorithms, and high-performance browser rendering. The application generates mathematically driven landscapes, simulates environmental weathering, dynamically textures the surface, and updates the 3D model and its lighting in real-time.
 
@@ -21,6 +21,14 @@ Terrain heightmaps are initially generated using Perlin and Ridged Fractal noise
 - **Octaves:** Controls the number of passes of additional noise applied to the terrain. More octaves result in higher-frequency, complex details.
 - **Persistence:** Determines the degree to which each successive octave affects the overall height. The amplitude of the noise decays with each pass based on this value.
 
+<p align="center">
+  <img src="public/examples/simple_perlin_noise.png" alt="Simple Perlin Noise" width="48%" />
+  &nbsp;
+  <img src="public/examples/ridged_perlin_noise.png" alt="Ridged Perlin Noise" width="48%" />
+  <br>
+  <em>Left: Standard Perlin Noise base. Right: Ridged Fractal Noise application.</em>
+</p>
+
 ### Erosion Simulation
 To achieve a highly realistic, weathered landscape, the base noise map is processed through hydraulic and thermal erosion algorithms. 
 
@@ -28,8 +36,20 @@ The hydraulic simulation calculates the physical behavior of thousands of virtua
 
 Following hydraulic weathering, a thermal erosion pass is applied to simulate the shifting of unstable debris, ensuring slopes do not exceed the material's natural angle of repose by slumping material downhill.
 
+<p align="center">
+  <img src="public/examples/erosion_pipeline.png" alt="Erosion Pipeline" width="90%" />
+  <br>
+  <em>The terrain before and after the hydraulic and thermal erosion simulation.</em>
+</p>
+
 ### Dynamic Texturing
 To elevate visual fidelity, the terrain employs dynamic, algorithmic texturing based on local topology. The custom fragment shader evaluates the steepness (derived from the dynamically calculated normals) and the global height of each vertex to seamlessly blend distinct surface materials. These materials utilize color, normal, and roughness maps to accurately simulate environmental features, assigning rock textures to sheer cliffs and soil or grass to flatter plains.
+
+<p align="center">
+  <img src="public/examples/terrain_palettes.png" alt="Terrain Palettes" width="90%" />
+  <br>
+  <em>Dynamic fragment shading blending materials based on topology.</em>
+</p>
 
 ### Rendering Performance
 Real-time manipulation of 3D geometry is computationally intensive. To maintain a responsive UI during the $O(N^2)$ hydraulic and thermal erosion simulations, mathematical calculations are offloaded to background threads using Web Workers. Once the final heightmap array is computed, it is passed to the GPU as a buffer geometry. At render time, a custom vertex shader handles the physical displacement and dynamic normal recalculations, which allows for consistent frame rates during camera manipulation.
